@@ -29,9 +29,9 @@ app.use(authRouter);
 app.use(notesRouter);
 app.use(userRouter);
 
-app.use(errors());
-
 app.use(notFoundHandler);
+
+app.use(errors());
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
