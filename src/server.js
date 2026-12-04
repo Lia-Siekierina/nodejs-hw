@@ -15,6 +15,7 @@ import { errorHandler } from './middleware/errorHandler.js';
 import { connectMongoDB } from './db/connectMongoDB.js';
 import notesRouter from './routes/notesRoutes.js';
 import authRouter from './routes/authRoutes.js';
+import userRouter from './routes/userRoutes.js';
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use(logger);
 
 app.use(authRouter);
 app.use(notesRouter);
+app.use(userRouter);
 
 app.use(errors());
 

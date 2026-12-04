@@ -23,11 +23,15 @@ router.post('/refresh', refreshUserSession);
 router.post('/logout', logoutUser);
 
 router.post(
-  '/request-reset-email',
+  '/auth/request-reset-email',
   celebrate(requestResetEmailSchema),
   requestResetEmail,
 );
 
-router.post('/reset-password', celebrate(resetPasswordSchema), resetPassword);
+router.post(
+  '/auth/reset-password',
+  celebrate(resetPasswordSchema),
+  resetPassword,
+);
 
 export default router;

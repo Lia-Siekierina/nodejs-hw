@@ -125,27 +125,29 @@ export const requestResetEmail = async (req, res) => {
     },
   );
 
-  const resetPasswordUrl = `${process.env.FRONTEND_DOMAIN}/reset-password?token=${token}`;
-
-  const templateSource = await readFile(
-    new URL('../templates/reset-password-email.html', import.meta.url),
-    'utf-8',
-  );
-
-  const template = handlebars.compile(templateSource);
-
-  const html = template({
-    username: user.username,
-    resetPasswordUrl,
-  });
-
   try {
+    const resetPasswordUrl = `${process.env.FRONTEND_DOMAIN}/reset-password?token=${token}`;
+
+    const templateSource = await readFile(
+      new URL('../templates/reset-password-email.html', import.meta.url),
+      'utf-8',
+    );
+
+    const template = handlebars.compile(templateSource);
+
+    const html = template({
+      username: user.username,
+      resetPasswordUrl,
+    });
+
     await sendEmail({
       to: user.email,
       subject: 'Password reset',
       html,
     });
   } catch (error) {
+    console.error('Password reset email error:', error);
+
     throw createHttpError(
       500,
       'Failed to send the email, please try again later.',
@@ -164,7 +166,7 @@ export const resetPassword = async (req, res) => {
 
   try {
     decoded = jwt.verify(token, process.env.JWT_SECRET);
-  } catch (error) {
+  } catch {
     throw createHttpError(401, 'Invalid or expired token');
   }
 
